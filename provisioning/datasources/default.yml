@@ -5,11 +5,14 @@ datasources:
     type: postgres
     access: proxy
     url: postgres
+    user: $GF_POSTGRES_USER
     isDefault: true
     editable: true
     jsonData:
       database: gemelluxdb
       sslmode: "disable"
+    secureJsonData:
+      password: $GF_POSTGRES_PASSWORD
 
   - name: grafana-testdata-datasource
     type: testdata

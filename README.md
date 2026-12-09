@@ -71,6 +71,8 @@ services:
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_POSTGRES_USER: gemellux
+      GF_POSTGRES_PASSWORD: gemellux
     volumes:
       # Monta la carpeta de provisioning/ local en el contenedor
       - ./provisioning:/etc/grafana/provisioning
@@ -84,9 +86,23 @@ volumes:
 El archivo `provisioning/datasources/default.yml` ya incluye la configuración para el datasource de PostgreSQL
 (`grafana-postgresql-datasource`).
 
-> [!important]
-> Asegúrate de que tu instancia de PostgreSQL tenga cargada la base de datos con la tabla
-> `consumption_data` para que las consultas SQL de los dashboards funcionen correctamente.
+El usuario y la contraseña de la base de datos no están en el archivo: Grafana los lee de variables de entorno del
+contenedor
+([interpolación en provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/#using-environment-variables)).
+Defínelas en el servicio de Grafana:
+
+| Variable               | Descripción                                   |
+|-|-|
+| `GF_POSTGRES_USER`     | Usuario de PostgreSQL que usará el datasource |
+| `GF_POSTGRES_PASSWORD` | Contraseña de ese usuario                     |
+
+> [!note]  
+> Grafana interpreta cualquier `$` como inicio de una variable. Si la contraseña contiene `$`, pásala por la variable de
+> entorno (`$GF_POSTGRES_PASSWORD`, no `${GF_POSTGRES_PASSWORD}`) o escríbela como `$$`.
+
+> [!important]  
+> Asegúrate de que tu instancia de PostgreSQL tenga cargada la base de datos con la tabla `consumption_data` para que
+> las consultas SQL de los dashboards funcionen correctamente.
 
 ---
 
