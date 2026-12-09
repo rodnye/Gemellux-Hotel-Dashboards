@@ -4,10 +4,12 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Cuba](https://img.shields.io/badge/Hotel-Nacional%20de%20Cuba-red?style=for-the-badge)
 
-Sistema de visualización de consumos energéticos para el [Hotel Nacional de Cuba](https://elhotelnacionaldecuba.com/). Monitorea en tiempo real el consumo de electricidad, agua, gas y diesel, con alertas de cobertura.
+Sistema de visualización de consumos energéticos para el [Hotel Nacional de Cuba](https://elhotelnacionaldecuba.com/).
+Monitorea en tiempo real el consumo de electricidad, agua, gas y diesel, con alertas de cobertura.
 
-> [!note]
-> _Este proyecto no posee información sensible ni expone el funcionamiento interno de la institución, solo posee la visualización y diseños sugeridos con consultas a una database mockeada_
+> [!note]  
+> _Este proyecto no posee información sensible ni expone el funcionamiento interno de la institución, solo posee la
+> visualización y diseños sugeridos con consultas a una database mockeada_
 
 ## Dashboards
 
@@ -42,7 +44,8 @@ Sistema de visualización de consumos energéticos para el [Hotel Nacional de Cu
 
 ## Instalación y Uso
 
-Este repositorio está configurado para desplegarse automáticamente mediante [**Grafana Provisioning**](https://grafana.com/tutorials/provision-dashboards-and-data-sources). No es necesario importar los JSONs manualmente desde la UI.
+Este repositorio está configurado para desplegarse automáticamente mediante
+[**Grafana Provisioning**](https://grafana.com/tutorials/provision-dashboards-and-data-sources).
 
 ### Docker Compose
 
@@ -78,10 +81,12 @@ volumes:
 
 ### Configuración del Datasource
 
-El archivo `provisioning/datasources/default.yml` ya incluye la configuración para el datasource de PostgreSQL (`grafana-postgresql-datasource`).
+El archivo `provisioning/datasources/default.yml` ya incluye la configuración para el datasource de PostgreSQL
+(`grafana-postgresql-datasource`).
 
 > [!important]
-> Asegúrate de que tu instancia de PostgreSQL tenga cargada la base de datos con la tabla `gemelluxiot.x002fconsumptionobserved` para que las consultas SQL de los dashboards funcionen correctamente.
+> Asegúrate de que tu instancia de PostgreSQL tenga cargada la base de datos con la tabla
+> `consumption_data` para que las consultas SQL de los dashboards funcionen correctamente.
 
 ---
 

@@ -9,7 +9,7 @@
 ### Columnas de la tabla
 
 | Columna                | Tipo                          | Descripción                                                                                      |
-| ---------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------ |
+|-|-|-|
 | `id`                   | `integer`                     | Identificador único de la fila (autoincremental)                                                 |
 | `entity_id`            | `character varying(255)`      | Identificador de la entidad o dispositivo asociado (opcional)                                    |
 | `date_observed`        | `date`                        | Fecha de observación de los datos                                                                |
@@ -76,5 +76,6 @@ CREATE INDEX idx_consumption_carrier ON consumption_data (carrier_type);
 }
 ```
 
-> [!note]
-> Los valores `day_*`, `month_*` y `year_*` corresponden a las métricas de consumo y cobertura para cada portador. Esta estructura permite consultas más eficientes y un modelado relacional claro.
+> [!note]  
+> Los valores `day_*`, `month_*` y `year_*` corresponden a las métricas de consumo y cobertura para cada portador. Esta
+> estructura permite consultas más eficientes y un modelado relacional claro.
