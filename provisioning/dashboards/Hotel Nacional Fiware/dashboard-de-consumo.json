@@ -128,32 +128,12 @@
       "pluginVersion": "12.1.1",
       "targets": [
         {
-          "csvContent": "Tipo,Valor\nReal,4.3\nPlan,2.4\nReal AA,2",
           "datasource": "grafana-postgresql-datasource",
-          "dropPercent": 0,
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
           "rawSql": "WITH latest_data AS (\n    SELECT\n        unit,\n        CASE '$period'\n            WHEN 'year' THEN year_plan\n            WHEN 'month' THEN month_plan\n            WHEN 'day' THEN day_plan\n        END AS plan_value,\n        CASE '$period'\n            WHEN 'year' THEN year_real\n            WHEN 'month' THEN month_real\n            WHEN 'day' THEN day_real\n        END AS real_value,\n        CASE '$period'\n            WHEN 'year' THEN year_real_last_year\n            WHEN 'month' THEN month_real_last_year\n            WHEN 'day' THEN day_real_last_year\n        END AS real_last_year,\n        date_observed\n    FROM consumption_data\n    WHERE carrier_type = '$carrier_type'\n      AND date_observed BETWEEN to_timestamp($__from / 1000)::date \n                            AND to_timestamp($__to / 1000)::date\n    ORDER BY date_observed DESC\n    LIMIT 1\n),\ncalculated_values AS (\n    SELECT\n        unit,\n        CASE '$period'\n            WHEN 'day' THEN to_char(date_observed, 'DD/MM/YYYY')\n            WHEN 'month' THEN to_char(date_observed, 'TMMonth YYYY')\n            WHEN 'year' THEN to_char(date_observed, 'YYYY')\n        END AS formated_date,\n        plan_value, real_value, real_last_year,\n        \n        CASE WHEN real_value > 0 THEN ROUND(((plan_value - real_value)::numeric / real_value) * 100, 1) ELSE 0 END AS percent_vs_real_plan,\n        CASE WHEN real_value > 0 THEN ROUND(((real_last_year - real_value)::numeric / real_value) * 100, 1) ELSE 0 END AS percent_vs_real_last_year,\n\n        CASE \n          WHEN plan_value > real_value THEN\n            CASE \n              WHEN ABS(plan_value - real_value)::numeric / NULLIF(plan_value, 0) < 0.05 THEN 'Consumo ligeramente inferior al plan'\n              WHEN ABS(plan_value - real_value)::numeric / NULLIF(plan_value, 0) < 0.15 THEN 'Consumo moderadamente inferior al plan'\n              ELSE 'Consumo significativamente inferior al plan'\n            END\n          WHEN plan_value < real_value THEN\n            CASE \n              WHEN ABS(real_value - plan_value)::numeric / NULLIF(plan_value, 0) < 0.05 THEN 'Consumo ligeramente superior al plan'\n              WHEN ABS(real_value - plan_value)::numeric / NULLIF(plan_value, 0) < 0.15 THEN 'Consumo moderadamente superior al plan'\n              ELSE 'Consumo significativamente superior al plan'\n            END\n          ELSE 'Consumo alineado con el plan'\n        END AS vs_plan_message,\n\n        CASE \n          WHEN real_last_year > real_value THEN\n            CASE \n              WHEN ABS(real_last_year - real_value)::numeric / NULLIF(real_last_year, 0) < 0.05 THEN 'Consumo ligeramente inferior al año pasado'\n              WHEN ABS(real_last_year - real_value)::numeric / NULLIF(real_last_year, 0) < 0.15 THEN 'Consumo moderadamente inferior al año pasado'\n              ELSE 'Consumo significativamente inferior al año pasado'\n            END\n          WHEN real_last_year < real_value THEN\n            CASE \n              WHEN ABS(real_value - real_last_year)::numeric / NULLIF(real_last_year, 0) < 0.05 THEN 'Consumo ligeramente superior al año pasado'\n              WHEN ABS(real_value - real_last_year)::numeric / NULLIF(real_last_year, 0) < 0.15 THEN 'Consumo moderadamente superior al año pasado'\n              ELSE 'Consumo significativamente superior al año pasado'\n            END\n          ELSE 'Consumo similar al del año pasado'\n        END AS vs_last_year_message,\n        \n        CASE WHEN plan_value > real_value THEN 'Por debajo del plan' WHEN plan_value < real_value THEN 'Por encima del plan' ELSE 'Alineado con plan' END AS vs_plan_short,\n        CASE WHEN real_last_year > real_value THEN 'Por debajo del año anterior' WHEN real_last_year < real_value THEN 'Por encima del año anterior' ELSE 'Similar al año anterior' END AS vs_last_year_short\n    FROM latest_data\n)\nSELECT\n  'Real ' || unit AS type,\n  real_value AS value,\n  formated_date,\n  '' AS percent_change,\n  0 AS percent,\n  '' AS comparison_message,\n  'Consumo actual' AS comparison_status\nFROM calculated_values\n\nUNION ALL\n\nSELECT\n  'Plan ' || unit,\n  plan_value AS value,\n  formated_date,\n  CASE \n    WHEN percent_vs_real_plan > 0 THEN '+' || percent_vs_real_plan::text || '% ▲'\n    WHEN percent_vs_real_plan < 0 THEN '-' || (percent_vs_real_plan * -1)::text || '% ▼'\n    ELSE '0.0%'\n  END AS percent_change,\n  percent_vs_real_plan AS percent,\n  vs_plan_message AS comparison_message,\n  vs_plan_short AS comparison_status\nFROM calculated_values\n\nUNION ALL\n\nSELECT\n  'Real AA ' || unit,\n  real_last_year AS value,\n  formated_date,\n  CASE \n    WHEN percent_vs_real_last_year > 0 THEN '+' || percent_vs_real_last_year::text || '% ▲'\n    WHEN percent_vs_real_last_year < 0 THEN '-' || (percent_vs_real_last_year * -1)::text || '% ▼'\n    ELSE '0.0%'\n  END AS percent_change,\n  percent_vs_real_last_year AS percent,\n  vs_last_year_message AS comparison_message,\n  vs_last_year_short AS comparison_status\nFROM calculated_values;",
-          "refId": "A",
-          "scenarioId": "csv_content",
-          "sql": {
-            "columns": [
-              {
-                "parameters": [],
-                "type": "function"
-              }
-            ],
-            "groupBy": [
-              {
-                "property": {
-                  "type": "string"
-                },
-                "type": "groupBy"
-              }
-            ],
-            "limit": 50
-          }
+          "refId": "A"
         }
       ],
       "title": "Consumo de ${carrier_type:text}",

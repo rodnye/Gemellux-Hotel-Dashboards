@@ -144,50 +144,7 @@
           "hide": false,
           "rawQuery": true,
           "rawSql": "SELECT\n    coverage,\n    unit,\n    (coverage::numeric * 100.0 / NULLIF($required_coverage::numeric, 0)) AS percent,\n    date_observed\nFROM consumption_data\nWHERE carrier_type = '$carrier_type'\n  AND date_observed BETWEEN to_timestamp($__from / 1000)::date \n                        AND to_timestamp($__to / 1000)::date\nORDER BY date_observed;",
-          "refId": "S",
-          "sql": {
-            "columns": [
-              {
-                "parameters": [
-                  {
-                    "name": "carriers",
-                    "type": "functionParameter"
-                  }
-                ],
-                "type": "function"
-              }
-            ],
-            "groupBy": [
-              {
-                "property": {
-                  "type": "string"
-                },
-                "type": "groupBy"
-              }
-            ],
-            "limit": 50,
-            "whereJsonTree": {
-              "children1": [
-                {
-                  "id": "a898b99a-cdef-4012-b456-719aeef4c3f7",
-                  "properties": {
-                    "field": "entitytype",
-                    "fieldSrc": "field",
-                    "operator": "equal",
-                    "value": ["$carrier_type"],
-                    "valueError": [null],
-                    "valueSrc": ["value"],
-                    "valueType": ["text"]
-                  },
-                  "type": "rule"
-                }
-              ],
-              "id": "888bbb9a-0123-4456-b89a-b19addbf5587",
-              "type": "group"
-            },
-            "whereString": "entitytype = '$carrier_type'"
-          },
-          "table": "gemelluxiot.x002fconsumptionobserved"
+          "refId": "S"
         }
       ],
       "title": "Cobertura de ${carrier_type:text}",
