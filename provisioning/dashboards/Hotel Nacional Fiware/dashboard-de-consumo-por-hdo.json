@@ -30,6 +30,41 @@
     "description": "Se muestra el consumo comparando directamente por periodo Diario, Mensual y Anual al mismo tiempo",
     "editable": true,
     "elements": {
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "",
+          "id": 10,
+          "links": [],
+          "title": "",
+          "vizConfig": {
+            "group": "rodnye-singledate-panel",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
+              "options": {
+                "align": "center",
+                "disableFuture": true,
+                "label": "Fecha",
+                "showNavigation": true,
+                "showToday": true
+              }
+            },
+            "version": "1.2.0"
+          }
+        }
+      },
       "panel-2": {
         "kind": "Panel",
         "spec": {
@@ -389,234 +424,6 @@
           }
         }
       },
-      "panel-8": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "-- Dashboard --"
-                      },
-                      "group": "datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "panelId": 2
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": [
-                {
-                  "group": "formatTime",
-                  "kind": "Transformation",
-                  "spec": {
-                    "options": {
-                      "outputFormat": "DD/MM/YYYY",
-                      "timeField": "recvtimets",
-                      "useTimezone": true
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "description": "",
-          "id": 8,
-          "links": [],
-          "title": "",
-          "vizConfig": {
-            "group": "canvas",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "fixedColor": "transparent",
-                    "mode": "fixed"
-                  },
-                  "fieldMinMax": true,
-                  "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "transparent",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              },
-              "options": {
-                "infinitePan": false,
-                "inlineEditing": false,
-                "panZoom": false,
-                "root": {
-                  "background": {
-                    "color": {
-                      "fixed": "transparent"
-                    },
-                    "size": "cover"
-                  },
-                  "border": {
-                    "color": {
-                      "fixed": "dark-green"
-                    }
-                  },
-                  "constraint": {
-                    "horizontal": "left",
-                    "vertical": "top"
-                  },
-                  "elements": [
-                    {
-                      "background": {
-                        "color": {
-                          "field": "formated_date",
-                          "fixed": "#D9D9D9"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "left",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 20,
-                        "text": {
-                          "field": "formated_date",
-                          "fixed": "",
-                          "mode": "field"
-                        },
-                        "valign": "middle"
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 1",
-                      "placement": {
-                        "height": 50,
-                        "left": -85,
-                        "rotation": 0,
-                        "top": -1,
-                        "width": 221
-                      },
-                      "type": "metric-value"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "left",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 20,
-                        "text": {
-                          "fixed": "Período"
-                        },
-                        "valign": "middle"
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 3",
-                      "placement": {
-                        "height": 50,
-                        "left": 59.5,
-                        "rotation": 0,
-                        "top": -1,
-                        "width": 100
-                      },
-                      "type": "text"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "fill": {
-                          "fixed": "text"
-                        },
-                        "path": {
-                          "fixed": "img/icons/unicons/calendar-alt.svg",
-                          "mode": "fixed"
-                        }
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 4",
-                      "placement": {
-                        "height": 26,
-                        "left": 126,
-                        "top": -1,
-                        "width": 33
-                      },
-                      "type": "icon"
-                    }
-                  ],
-                  "name": "Element 1764704150401",
-                  "placement": {
-                    "height": 100,
-                    "left": 0,
-                    "rotation": 0,
-                    "top": 0,
-                    "width": 100
-                  },
-                  "type": "frame"
-                },
-                "showAdvancedTypes": true,
-                "tooltip": {
-                  "disableForOneClick": false,
-                  "mode": "single"
-                },
-                "zoomToContent": false
-              }
-            },
-            "version": "13.4.1"
-          }
-        }
-      },
       "panel-9": {
         "kind": "Panel",
         "spec": {
@@ -678,7 +485,7 @@
             "spec": {
               "element": {
                 "kind": "ElementReference",
-                "name": "panel-8"
+                "name": "panel-10"
               },
               "height": 2,
               "width": 12,
@@ -731,10 +538,10 @@
       "autoRefresh": "",
       "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
       "fiscalYearStartMonth": 0,
-      "from": "now-6M",
-      "hideTimepicker": false,
+      "from": "2026-11-17T04:00:00.000Z",
+      "hideTimepicker": true,
       "timezone": "browser",
-      "to": "now"
+      "to": "2026-11-18T03:59:59.999Z"
     },
     "title": "Dashboard de Consumo por HDO",
     "variables": [
