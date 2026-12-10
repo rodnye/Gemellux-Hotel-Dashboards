@@ -5,8 +5,8 @@
     "name": "903f49d3-a473-4f87-87b8-5ded625220e1",
     "namespace": "default",
     "uid": "85013b0a-2db6-4243-bc31-749dc4314ce8",
-    "resourceVersion": "1796848664125009",
-    "generation": 1,
+    "resourceVersion": "1796864529726983",
+    "generation": 2,
     "creationTimestamp": "2026-12-09T20:37:44Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "561226015166464"
@@ -16,10 +16,11 @@
       "grafana.app/folder": "bg6scqv2hpblsb",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "Gemellux",
-      "grafana.app/sourceChecksum": "91bc343cf08ad5df96de3a6b4fb668aa",
+      "grafana.app/sourceChecksum": "2e3ddb73b354acf39ca067038485ef6f",
       "grafana.app/sourcePath": "/etc/grafana/provisioning/dashboards/Hotel Nacional Fiware/dashboard-de-cobertura.json",
-      "grafana.app/sourceTimestamp": "1796847404000",
+      "grafana.app/sourceTimestamp": "1796864385000",
       "grafana.app/updatedBy": "access-policy:service",
+      "grafana.app/updatedTimestamp": "2026-12-10T01:02:09Z",
       "grafana.app/folderTitle": "Hotel Nacional Fiware",
       "grafana.app/folderUrl": "/dashboards/f/bg6scqv2hpblsb/hotel-nacional-fiware"
     }
@@ -267,7 +268,7 @@
               },
               "options": {
                 "infinitePan": false,
-                "inlineEditing": true,
+                "inlineEditing": false,
                 "panZoom": false,
                 "root": {
                   "background": {
@@ -926,7 +927,7 @@
               },
               "options": {
                 "infinitePan": false,
-                "inlineEditing": true,
+                "inlineEditing": false,
                 "panZoom": false,
                 "root": {
                   "background": {
