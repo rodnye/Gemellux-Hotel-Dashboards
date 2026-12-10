@@ -2,27 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "ea1888b2-fe8e-4d7b-b0d7-46107955e0c3",
-    "namespace": "default",
-    "uid": "15f75be5-baeb-4c0b-b2f8-5952f93b4009",
-    "resourceVersion": "1796848664235006",
-    "generation": 1,
-    "creationTimestamp": "2026-12-09T20:37:44Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "561226480734208"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "access-policy:service",
-      "grafana.app/folder": "bg6scqv2hpblsb",
-      "grafana.app/managedBy": "classic-file-provisioning",
-      "grafana.app/managerId": "Gemellux",
-      "grafana.app/sourceChecksum": "30222170dca4c111ca58c23285653c95",
-      "grafana.app/sourcePath": "/etc/grafana/provisioning/dashboards/Hotel Nacional Fiware/dashboard-de-consumo-por-hdo.json",
-      "grafana.app/sourceTimestamp": "1796847404000",
-      "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/folderTitle": "Hotel Nacional Fiware",
-      "grafana.app/folderUrl": "/dashboards/f/bg6scqv2hpblsb/hotel-nacional-fiware"
-    }
+    "name": "ea1888b2-fe8e-4d7b-b0d7-46107955e0c3"
   },
   "spec": {
     "annotations": [
