@@ -230,7 +230,7 @@
                     "fixedColor": "transparent",
                     "mode": "fixed"
                   },
-                  "fieldMinMax": true,
+                  "fieldMinMax": false,
                   "min": 0,
                   "thresholds": {
                     "mode": "absolute",
@@ -254,6 +254,11 @@
                     "color": {
                       "fixed": "transparent"
                     },
+                    "image": {
+                      "field": "",
+                      "fixed": "",
+                      "mode": "fixed"
+                    },
                     "size": "cover"
                   },
                   "border": {
@@ -269,8 +274,7 @@
                     {
                       "background": {
                         "color": {
-                          "field": "coverage",
-                          "fixed": "#D9D9D9"
+                          "fixed": "transparent"
                         }
                       },
                       "border": {
@@ -384,8 +388,7 @@
                     {
                       "background": {
                         "color": {
-                          "field": "unit",
-                          "fixed": "#D9D9D9"
+                          "fixed": "transparent"
                         }
                       },
                       "border": {
@@ -536,6 +539,7 @@
                   },
                   "fieldMinMax": false,
                   "min": 0,
+                  "noValue": "No hay datos para mostrar en este momento",
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -578,241 +582,13 @@
                 },
                 "showPercentChange": false,
                 "text": {
-                  "valueSize": 60
+                  "valueSize": 30
                 },
                 "textMode": "value_and_name",
                 "wideLayout": true
               }
             },
             "version": "13.4.0"
-          }
-        }
-      },
-      "panel-17": {
-        "kind": "Panel",
-        "spec": {
-          "data": {
-            "kind": "QueryGroup",
-            "spec": {
-              "queries": [
-                {
-                  "kind": "PanelQuery",
-                  "spec": {
-                    "hidden": false,
-                    "query": {
-                      "datasource": {
-                        "name": "-- Dashboard --"
-                      },
-                      "group": "datasource",
-                      "kind": "DataQuery",
-                      "spec": {
-                        "panelId": 1
-                      },
-                      "version": "v0"
-                    },
-                    "refId": "A"
-                  }
-                }
-              ],
-              "queryOptions": {},
-              "transformations": [
-                {
-                  "group": "formatTime",
-                  "kind": "Transformation",
-                  "spec": {
-                    "options": {
-                      "outputFormat": "DD/MM/YYYY",
-                      "timeField": "date_observed",
-                      "useTimezone": true
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "description": "",
-          "id": 17,
-          "links": [],
-          "title": "",
-          "vizConfig": {
-            "group": "canvas",
-            "kind": "VizConfig",
-            "spec": {
-              "fieldConfig": {
-                "defaults": {
-                  "color": {
-                    "fixedColor": "transparent",
-                    "mode": "fixed"
-                  },
-                  "fieldMinMax": true,
-                  "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "color": "transparent",
-                        "value": 0
-                      }
-                    ]
-                  }
-                },
-                "overrides": []
-              },
-              "options": {
-                "infinitePan": false,
-                "inlineEditing": false,
-                "panZoom": false,
-                "root": {
-                  "background": {
-                    "color": {
-                      "fixed": "transparent"
-                    },
-                    "size": "cover"
-                  },
-                  "border": {
-                    "color": {
-                      "fixed": "dark-green"
-                    }
-                  },
-                  "constraint": {
-                    "horizontal": "left",
-                    "vertical": "top"
-                  },
-                  "elements": [
-                    {
-                      "background": {
-                        "color": {
-                          "field": "date_observed",
-                          "fixed": "#D9D9D9"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "right",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 20,
-                        "text": {
-                          "field": "date_observed",
-                          "fixed": "",
-                          "mode": "field"
-                        },
-                        "valign": "middle"
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 1",
-                      "placement": {
-                        "height": 50,
-                        "left": -44.4666748046875,
-                        "rotation": 0,
-                        "top": -3,
-                        "width": 132
-                      },
-                      "type": "metric-value"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "left",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 20,
-                        "text": {
-                          "fixed": "Fecha"
-                        },
-                        "valign": "middle"
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 3",
-                      "placement": {
-                        "height": 50,
-                        "left": 35.5,
-                        "rotation": 0,
-                        "top": -3,
-                        "width": 100
-                      },
-                      "type": "text"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "fill": {
-                          "fixed": "text"
-                        },
-                        "path": {
-                          "fixed": "img/icons/unicons/calendar-alt.svg",
-                          "mode": "fixed"
-                        }
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 4",
-                      "placement": {
-                        "height": 26,
-                        "left": 102,
-                        "top": -3,
-                        "width": 33
-                      },
-                      "type": "icon"
-                    }
-                  ],
-                  "name": "Element 1764704150401",
-                  "placement": {
-                    "height": 100,
-                    "left": 0,
-                    "rotation": 0,
-                    "top": 0,
-                    "width": 100
-                  },
-                  "type": "frame"
-                },
-                "showAdvancedTypes": true,
-                "tooltip": {
-                  "disableForOneClick": false,
-                  "mode": "single"
-                },
-                "zoomToContent": false
-              }
-            },
-            "version": "13.4.1"
           }
         }
       },
@@ -928,8 +704,7 @@
                     {
                       "background": {
                         "color": {
-                          "field": "consumpted",
-                          "fixed": "#D9D9D9"
+                          "fixed": "transparent"
                         }
                       },
                       "border": {
@@ -1043,8 +818,7 @@
                     {
                       "background": {
                         "color": {
-                          "field": "unit",
-                          "fixed": "#D9D9D9"
+                          "fixed": "transparent"
                         }
                       },
                       "border": {
@@ -1140,6 +914,41 @@
             "version": "13.4.0"
           }
         }
+      },
+      "panel-21": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "",
+          "id": 21,
+          "links": [],
+          "title": "",
+          "vizConfig": {
+            "group": "rodnye-singledate-panel",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
+              "options": {
+                "align": "center",
+                "disableFuture": true,
+                "label": "Fecha",
+                "showNavigation": true,
+                "showToday": true
+              }
+            },
+            "version": "1.2.0"
+          }
+        }
       }
     },
     "layout": {
@@ -1164,10 +973,10 @@
             "spec": {
               "element": {
                 "kind": "ElementReference",
-                "name": "panel-17"
+                "name": "panel-21"
               },
               "height": 2,
-              "width": 8,
+              "width": 9,
               "x": 12,
               "y": 0
             }
@@ -1180,7 +989,7 @@
                 "name": "panel-15"
               },
               "height": 5,
-              "width": 8,
+              "width": 9,
               "x": 12,
               "y": 2
             }
@@ -1193,7 +1002,7 @@
                 "name": "panel-13"
               },
               "height": 1,
-              "width": 8,
+              "width": 9,
               "x": 12,
               "y": 7
             }
@@ -1206,7 +1015,7 @@
                 "name": "panel-19"
               },
               "height": 1,
-              "width": 8,
+              "width": 9,
               "x": 12,
               "y": 8
             }
@@ -1243,10 +1052,10 @@
       "autoRefresh": "",
       "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
       "fiscalYearStartMonth": 0,
-      "from": "now-6M",
-      "hideTimepicker": false,
+      "from": "2026-11-26T05:00:00.000Z",
+      "hideTimepicker": true,
       "timezone": "America/Havana",
-      "to": "now"
+      "to": "2026-11-27T04:59:59.999Z"
     },
     "title": "Dashboard de Cobertura",
     "variables": [
