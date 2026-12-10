@@ -36,6 +36,12 @@ Monitorea en tiempo real el consumo de electricidad, agua, gas y diesel, con ale
 
 ![](./docs/screenshots/consumption_hdo.png)
 
+### 4. Dashboard por Pestañas
+
+- Une los tres dashboards anteriores en pestañas (Cobertura, Consumo, Consumo por HDO)
+- Cada pestaña tiene sus propias variables (variables a nivel de sección, requiere Grafana ≥ 13.1)
+- Se genera con `./scripts/build-tabs-dashboard.sh`
+
 ## Tecnologías
 
 - **Grafana** - Visualización
