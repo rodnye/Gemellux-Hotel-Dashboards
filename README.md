@@ -42,6 +42,8 @@ Monitorea en tiempo real el consumo de electricidad, agua, gas y diesel, con ale
 - Cada pestaña tiene sus propias variables (variables a nivel de sección, requiere Grafana ≥ 13.1)
 - Se genera con `./scripts/build-tabs-dashboard.sh`
 
+![](./docs/screenshots/tabs.png)
+
 ## Tecnologías
 
 - **Grafana** - Visualización
