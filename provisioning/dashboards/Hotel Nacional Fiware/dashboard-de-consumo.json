@@ -4,21 +4,24 @@
   "metadata": {
     "name": "edc9f481-ef3d-48de-b908-319fd3c5c069",
     "namespace": "default",
-    "uid": "24927c78-8911-452c-8bba-bca0340c03e5",
-    "resourceVersion": "1796842173538005",
+    "uid": "82cbb926-bc8c-4641-92c6-92963a7d22eb",
+    "resourceVersion": "1796848664716999",
     "generation": 1,
-    "creationTimestamp": "2026-12-09T18:49:33Z",
+    "creationTimestamp": "2026-12-09T20:37:44Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "534002491154432"
+      "grafana.app/deprecatedInternalID": "561228460445696"
     },
     "annotations": {
       "grafana.app/createdBy": "access-policy:service",
+      "grafana.app/folder": "bg6scqv2hpblsb",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "Gemellux",
-      "grafana.app/sourceChecksum": "035c45c13f07fe2d3490093dbdd2d9bb",
+      "grafana.app/sourceChecksum": "6bf6eaa117a39b14a808c1cfad6aab95",
       "grafana.app/sourcePath": "/etc/grafana/provisioning/dashboards/Hotel Nacional Fiware/dashboard-de-consumo.json",
-      "grafana.app/sourceTimestamp": "1796837356000",
-      "grafana.app/updatedBy": "access-policy:service"
+      "grafana.app/sourceTimestamp": "1796847405000",
+      "grafana.app/updatedBy": "access-policy:service",
+      "grafana.app/folderTitle": "Hotel Nacional Fiware",
+      "grafana.app/folderUrl": "/dashboards/f/bg6scqv2hpblsb/hotel-nacional-fiware"
     }
   },
   "spec": {
@@ -26,22 +29,19 @@
       {
         "kind": "AnnotationQuery",
         "spec": {
-          "query": {
-            "kind": "DataQuery",
-            "group": "grafana",
-            "version": "v0",
-            "datasource": {
-              "name": "-- Grafana --"
-            },
-            "spec": {}
-          },
+          "builtIn": true,
           "enable": true,
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
           "name": "Annotations & Alerts",
-          "builtIn": true,
-          "legacyOptions": {
-            "type": "dashboard"
+          "query": {
+            "datasource": {
+              "name": "-- Grafana --"
+            },
+            "group": "grafana",
+            "kind": "DataQuery",
+            "spec": {},
+            "version": "v0"
           }
         }
       }
@@ -52,9 +52,6 @@
       "panel-2": {
         "kind": "Panel",
         "spec": {
-          "id": 2,
-          "title": "Consumo de ${carrier_type:text}",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -62,29 +59,30 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "postgres",
-                      "version": "v0",
                       "datasource": {
                         "name": "P78DC24F8AA21B398"
                       },
+                      "group": "postgres",
+                      "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
                         "rawSql": "WITH latest_data AS (\n    SELECT\n        unit,\n        CASE '$period'\n            WHEN 'year' THEN year_plan\n            WHEN 'month' THEN month_plan\n            WHEN 'day' THEN day_plan\n        END AS plan_value,\n        CASE '$period'\n            WHEN 'year' THEN year_real\n            WHEN 'month' THEN month_real\n            WHEN 'day' THEN day_real\n        END AS real_value,\n        CASE '$period'\n            WHEN 'year' THEN year_real_last_year\n            WHEN 'month' THEN month_real_last_year\n            WHEN 'day' THEN day_real_last_year\n        END AS real_last_year,\n        date_observed\n    FROM consumption_data\n    WHERE carrier_type = '$carrier_type'\n      AND date_observed BETWEEN to_timestamp($__from / 1000)::date \n                            AND to_timestamp($__to / 1000)::date\n    ORDER BY date_observed DESC\n    LIMIT 1\n),\ncalculated_values AS (\n    SELECT\n        unit,\n        CASE '$period'\n            WHEN 'day' THEN to_char(date_observed, 'DD/MM/YYYY')\n            WHEN 'month' THEN to_char(date_observed, 'TMMonth YYYY')\n            WHEN 'year' THEN to_char(date_observed, 'YYYY')\n        END AS formated_date,\n        plan_value, real_value, real_last_year,\n        \n        CASE WHEN real_value > 0 THEN ROUND(((plan_value - real_value)::numeric / real_value) * 100, 1) ELSE 0 END AS percent_vs_real_plan,\n        CASE WHEN real_value > 0 THEN ROUND(((real_last_year - real_value)::numeric / real_value) * 100, 1) ELSE 0 END AS percent_vs_real_last_year,\n\n        CASE \n          WHEN plan_value > real_value THEN\n            CASE \n              WHEN ABS(plan_value - real_value)::numeric / NULLIF(plan_value, 0) < 0.05 THEN 'Consumo ligeramente inferior al plan'\n              WHEN ABS(plan_value - real_value)::numeric / NULLIF(plan_value, 0) < 0.15 THEN 'Consumo moderadamente inferior al plan'\n              ELSE 'Consumo significativamente inferior al plan'\n            END\n          WHEN plan_value < real_value THEN\n            CASE \n              WHEN ABS(real_value - plan_value)::numeric / NULLIF(plan_value, 0) < 0.05 THEN 'Consumo ligeramente superior al plan'\n              WHEN ABS(real_value - plan_value)::numeric / NULLIF(plan_value, 0) < 0.15 THEN 'Consumo moderadamente superior al plan'\n              ELSE 'Consumo significativamente superior al plan'\n            END\n          ELSE 'Consumo alineado con el plan'\n        END AS vs_plan_message,\n\n        CASE \n          WHEN real_last_year > real_value THEN\n            CASE \n              WHEN ABS(real_last_year - real_value)::numeric / NULLIF(real_last_year, 0) < 0.05 THEN 'Consumo ligeramente inferior al año pasado'\n              WHEN ABS(real_last_year - real_value)::numeric / NULLIF(real_last_year, 0) < 0.15 THEN 'Consumo moderadamente inferior al año pasado'\n              ELSE 'Consumo significativamente inferior al año pasado'\n            END\n          WHEN real_last_year < real_value THEN\n            CASE \n              WHEN ABS(real_value - real_last_year)::numeric / NULLIF(real_last_year, 0) < 0.05 THEN 'Consumo ligeramente superior al año pasado'\n              WHEN ABS(real_value - real_last_year)::numeric / NULLIF(real_last_year, 0) < 0.15 THEN 'Consumo moderadamente superior al año pasado'\n              ELSE 'Consumo significativamente superior al año pasado'\n            END\n          ELSE 'Consumo similar al del año pasado'\n        END AS vs_last_year_message,\n        \n        CASE WHEN plan_value > real_value THEN 'Por debajo del plan' WHEN plan_value < real_value THEN 'Por encima del plan' ELSE 'Alineado con plan' END AS vs_plan_short,\n        CASE WHEN real_last_year > real_value THEN 'Por debajo del año anterior' WHEN real_last_year < real_value THEN 'Por encima del año anterior' ELSE 'Similar al año anterior' END AS vs_last_year_short\n    FROM latest_data\n)\nSELECT\n  'Real ' || unit AS type,\n  real_value AS value,\n  formated_date,\n  '' AS percent_change,\n  0 AS percent,\n  '' AS comparison_message,\n  'Consumo actual' AS comparison_status\nFROM calculated_values\n\nUNION ALL\n\nSELECT\n  'Plan ' || unit,\n  plan_value AS value,\n  formated_date,\n  CASE \n    WHEN percent_vs_real_plan > 0 THEN '+' || percent_vs_real_plan::text || '% ▲'\n    WHEN percent_vs_real_plan < 0 THEN '-' || (percent_vs_real_plan * -1)::text || '% ▼'\n    ELSE '0.0%'\n  END AS percent_change,\n  percent_vs_real_plan AS percent,\n  vs_plan_message AS comparison_message,\n  vs_plan_short AS comparison_status\nFROM calculated_values\n\nUNION ALL\n\nSELECT\n  'Real AA ' || unit,\n  real_last_year AS value,\n  formated_date,\n  CASE \n    WHEN percent_vs_real_last_year > 0 THEN '+' || percent_vs_real_last_year::text || '% ▲'\n    WHEN percent_vs_real_last_year < 0 THEN '-' || (percent_vs_real_last_year * -1)::text || '% ▼'\n    ELSE '0.0%'\n  END AS percent_change,\n  percent_vs_real_last_year AS percent,\n  vs_last_year_message AS comparison_message,\n  vs_last_year_short AS comparison_status\nFROM calculated_values;"
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "Transformation",
                   "group": "organize",
+                  "kind": "Transformation",
                   "spec": {
                     "options": {
                       "excludeByName": {
@@ -105,86 +103,21 @@
                     }
                   }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "",
+          "id": 2,
+          "links": [],
+          "title": "Consumo de ${carrier_type:text}",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "barchart",
-            "version": "12.1.1",
+            "kind": "VizConfig",
             "spec": {
-              "options": {
-                "barRadius": 0.05,
-                "barWidth": 0.98,
-                "colorByField": "percent_change",
-                "fullHighlight": true,
-                "groupWidth": 0.7,
-                "legend": {
-                  "calcs": [],
-                  "displayMode": "list",
-                  "placement": "bottom",
-                  "showLegend": false
-                },
-                "orientation": "vertical",
-                "showValue": "always",
-                "stacking": "none",
-                "tooltip": {
-                  "hideZeros": false,
-                  "mode": "single",
-                  "sort": "none"
-                },
-                "xField": "type",
-                "xTickLabelRotation": 0,
-                "xTickLabelSpacing": 0
-              },
               "fieldConfig": {
                 "defaults": {
-                  "unit": "none",
-                  "mappings": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "": {
-                          "color": "#868686",
-                          "index": 0
-                        }
-                      }
-                    },
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": 0,
-                        "to": null,
-                        "result": {
-                          "color": "green",
-                          "index": 1
-                        }
-                      }
-                    },
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": null,
-                        "to": 0,
-                        "result": {
-                          "color": "red",
-                          "index": 2
-                        }
-                      }
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "green"
-                      }
-                    ]
-                  },
                   "color": {
-                    "mode": "continuous-RdYlGr"
+                    "mode": "palette-classic"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -207,21 +140,97 @@
                       "mode": "off"
                     }
                   },
-                  "fieldMinMax": false
+                  "fieldMinMax": false,
+                  "mappings": [
+                    {
+                      "options": {
+                        "": {
+                          "color": "#868686",
+                          "index": 0
+                        }
+                      },
+                      "type": "value"
+                    },
+                    {
+                      "options": {
+                        "from": 0,
+                        "result": {
+                          "color": "green",
+                          "index": 1
+                        }
+                      },
+                      "type": "range"
+                    },
+                    {
+                      "options": {
+                        "result": {
+                          "color": "red",
+                          "index": 2
+                        },
+                        "to": 0
+                      },
+                      "type": "range"
+                    }
+                  ],
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "unit": "none"
                 },
-                "overrides": []
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "value",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currency:financial: :suffix"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "options": {
+                "barRadius": 0.05,
+                "barWidth": 0.95,
+                "colorByField": "percent_change",
+                "fullHighlight": true,
+                "groupWidth": 0.8,
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "bottom",
+                  "showLegend": false
+                },
+                "orientation": "vertical",
+                "showValue": "always",
+                "stacking": "none",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                },
+                "xField": "time",
+                "xTickLabelRotation": 0,
+                "xTickLabelSpacing": 100
               }
-            }
+            },
+            "version": "13.4.0"
           }
         }
       },
       "panel-3": {
         "kind": "Panel",
         "spec": {
-          "id": 3,
-          "title": "Tabla de valores",
-          "description": "Tabla de valores y comparativa porcentual con respecto a los valores reales.\n\n- Verde: El valor está por encima del consumo\n- Rojo: El valor está por debajo del consumo",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -229,104 +238,99 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "datasource",
-                      "version": "v0",
                       "datasource": {
                         "name": "-- Dashboard --"
                       },
+                      "group": "datasource",
+                      "kind": "DataQuery",
                       "spec": {
                         "panelId": 2,
-                        "withTransforms": true
-                      }
+                        "withTransforms": false
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "Transformation",
                   "group": "organize",
+                  "kind": "Transformation",
                   "spec": {
                     "options": {
                       "excludeByName": {
+                        " ": false,
+                        "Comparación": false,
                         "Fecha de consulta": false,
                         "color": true,
                         "comparison_message": true,
                         "comparison_status": true,
                         "formated_date": true,
+                        "percent": true,
                         "recvtimets": true
                       },
                       "includeByName": {},
                       "indexByName": {
-                        " ": 0,
-                        "Comparación": 4,
-                        "Estado": 5,
-                        "Fecha de consulta": 1,
-                        "Mensual": 3,
-                        "Porcentaje": 2
+                        "comparison_message": 5,
+                        "comparison_status": 6,
+                        "formated_date": 3,
+                        "percent": 4,
+                        "percent_change": 2,
+                        "type": 0,
+                        "value": 1
                       },
+                      "orderByMode": "manual",
                       "renameByName": {
                         "Porcentage": " ",
-                        "Porcentaje": " "
+                        "Porcentaje": " ",
+                        "percent_change": "Variación",
+                        "type": " ",
+                        "value": "Diario"
                       }
-                    }
-                  }
-                },
-                {
-                  "kind": "Transformation",
-                  "group": "formatString",
-                  "spec": {
-                    "options": {
-                      "outputFormat": "Upper Case",
-                      "stringField": ""
                     }
                   }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "Tabla de valores y comparativa porcentual con respecto a los valores reales.\n\n- Verde: El valor está por encima del consumo\n- Rojo: El valor está por debajo del consumo",
+          "id": 3,
+          "links": [],
+          "title": "Tabla de valores",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "table",
-            "version": "12.1.1",
+            "kind": "VizConfig",
             "spec": {
-              "options": {
-                "cellHeight": "sm",
-                "footer": {
-                  "countRows": false,
-                  "fields": "",
-                  "reducer": ["sum"],
-                  "show": false
-                },
-                "showHeader": true,
-                "sortBy": []
-              },
               "fieldConfig": {
                 "defaults": {
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "green"
-                      }
-                    ]
-                  },
                   "color": {
-                    "mode": "fixed",
-                    "fixedColor": "red"
+                    "fixedColor": "red",
+                    "mode": "fixed"
                   },
                   "custom": {
                     "align": "auto",
                     "cellOptions": {
                       "type": "auto"
                     },
-                    "inspect": false
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false,
+                    "wrapHeaderText": true,
+                    "wrapText": true
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      }
+                    ]
                   }
                 },
                 "overrides": [
@@ -348,16 +352,6 @@
                       "options": "percent_change"
                     },
                     "properties": [
-                      {
-                        "id": "custom.align",
-                        "value": "right"
-                      },
-                      {
-                        "id": "custom.cellOptions",
-                        "value": {
-                          "type": "color-text"
-                        }
-                      },
                       {
                         "id": "unit",
                         "value": "string"
@@ -398,21 +392,50 @@
                             "type": "range"
                           }
                         ]
+                      },
+                      {
+                        "id": "custom.align",
+                        "value": "right"
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Diario",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currency:financial: :suffix"
                       }
                     ]
                   }
                 ]
+              },
+              "options": {
+                "cellHeight": "lg",
+                "frameIndex": 0,
+                "showHeader": true,
+                "showRowNumbers": false,
+                "sortBy": [],
+                "zebraStriping": false
               }
-            }
+            },
+            "version": "13.4.0"
           }
         }
       },
       "panel-8": {
         "kind": "Panel",
         "spec": {
-          "id": 8,
-          "title": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -420,26 +443,27 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "datasource",
-                      "version": "v0",
                       "datasource": {
                         "name": "-- Dashboard --"
                       },
+                      "group": "datasource",
+                      "kind": "DataQuery",
                       "spec": {
                         "panelId": 2
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "Transformation",
                   "group": "formatTime",
+                  "kind": "Transformation",
                   "spec": {
                     "options": {
                       "outputFormat": "DD/MM/YYYY",
@@ -448,15 +472,37 @@
                     }
                   }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "",
+          "id": 8,
+          "links": [],
+          "title": "",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "canvas",
-            "version": "12.1.1",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "fixedColor": "transparent",
+                    "mode": "fixed"
+                  },
+                  "fieldMinMax": true,
+                  "min": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
               "options": {
                 "infinitePan": false,
                 "inlineEditing": false,
@@ -603,51 +649,42 @@
                   },
                   "type": "frame"
                 },
-                "showAdvancedTypes": true
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "transparent"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "transparent"
-                  },
-                  "fieldMinMax": true
+                "showAdvancedTypes": true,
+                "tooltip": {
+                  "disableForOneClick": false,
+                  "mode": "single"
                 },
-                "overrides": []
+                "zoomToContent": false
               }
-            }
+            },
+            "version": "13.4.1"
           }
         }
       },
       "panel-9": {
         "kind": "Panel",
         "spec": {
-          "id": 9,
-          "title": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
               "queries": [],
-              "transformations": [],
-              "queryOptions": {}
+              "queryOptions": {},
+              "transformations": []
             }
           },
+          "description": "",
+          "id": 9,
+          "links": [],
+          "title": "",
+          "transparent": true,
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "text",
-            "version": "12.1.1",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
               "options": {
                 "code": {
                   "language": "plaintext",
@@ -656,14 +693,10 @@
                 },
                 "content": "<a style=\"font-size:0.7rem; display:flex; justify-content:end; align-items:center\" href=\"https://gemellux.com/\">\n  <img width=\"25\" src=\"https://gemellux.com/wp-content/uploads/2024/05/03-Vertical-sin-Generico-ni-nombre-solo-Logo-2-tintas-agrandado.png\">\n  <p style=\"padding-left:0.3rem\">Desarrollado por Gemellux</p>\n</a>",
                 "mode": "html"
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
               }
-            }
-          },
-          "transparent": true
+            },
+            "version": "13.4.0"
+          }
         }
       }
     },
@@ -674,53 +707,53 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 5,
-              "y": 0,
-              "width": 6,
-              "height": 11,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-2"
-              }
+              },
+              "height": 11,
+              "width": 6,
+              "x": 5,
+              "y": 0
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 11,
-              "y": 0,
-              "width": 8,
-              "height": 2,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-8"
-              }
+              },
+              "height": 2,
+              "width": 8,
+              "x": 11,
+              "y": 0
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 11,
-              "y": 2,
-              "width": 8,
-              "height": 9,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-3"
-              }
+              },
+              "height": 9,
+              "width": 8,
+              "x": 11,
+              "y": 2
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 9,
-              "y": 11,
-              "width": 15,
-              "height": 2,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-9"
-              }
+              },
+              "height": 2,
+              "width": 15,
+              "x": 9,
+              "y": 11
             }
           }
         ]
@@ -728,93 +761,6 @@
     },
     "links": [],
     "liveNow": false,
-    "preload": false,
-    "tags": [],
-    "timeSettings": {
-      "timezone": "browser",
-      "from": "2025-09-14T04:00:00.000Z",
-      "to": "2025-09-16T03:59:59.000Z",
-      "autoRefresh": "",
-      "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
-      "hideTimepicker": false,
-      "fiscalYearStartMonth": 0
-    },
-    "title": "Dashboard de Consumo",
-    "variables": [
-      {
-        "kind": "CustomVariable",
-        "spec": {
-          "name": "period",
-          "query": "Diario : day, Mensual : month, Anual : year",
-          "current": {
-            "text": "day",
-            "value": "day"
-          },
-          "options": [
-            {
-              "selected": true,
-              "text": "Diario",
-              "value": "day"
-            },
-            {
-              "selected": false,
-              "text": "Mensual",
-              "value": "month"
-            },
-            {
-              "selected": false,
-              "text": "Anual",
-              "value": "year"
-            }
-          ],
-          "multi": false,
-          "includeAll": false,
-          "label": "Periodo:",
-          "hide": "dontHide",
-          "skipUrlSync": false,
-          "allowCustomValue": true
-        }
-      },
-      {
-        "kind": "CustomVariable",
-        "spec": {
-          "name": "carrier_type",
-          "query": "Electricidad : electricity,Agua : water,Gas : liquefiedPetroleumGas,Diesel : boilerDiesel",
-          "current": {
-            "text": "electricity",
-            "value": "electricity"
-          },
-          "options": [
-            {
-              "selected": true,
-              "text": "Electricidad",
-              "value": "electricity"
-            },
-            {
-              "selected": false,
-              "text": "Agua",
-              "value": "water"
-            },
-            {
-              "selected": false,
-              "text": "Gas",
-              "value": "liquefiedPetroleumGas"
-            },
-            {
-              "selected": false,
-              "text": "Diesel",
-              "value": "boilerDiesel"
-            }
-          ],
-          "multi": false,
-          "includeAll": false,
-          "label": "Tipo",
-          "hide": "dontHide",
-          "skipUrlSync": false,
-          "allowCustomValue": true
-        }
-      }
-    ],
     "preferences": {
       "layout": {
         "kind": "GridLayout",
@@ -822,6 +768,58 @@
           "items": []
         }
       }
-    }
+    },
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "autoRefresh": "",
+      "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
+      "fiscalYearStartMonth": 0,
+      "from": "now-6M",
+      "hideTimepicker": false,
+      "timezone": "browser",
+      "to": "now"
+    },
+    "title": "Dashboard de Consumo",
+    "variables": [
+      {
+        "kind": "CustomVariable",
+        "spec": {
+          "allowCustomValue": true,
+          "current": {
+            "text": "Diario",
+            "value": "day"
+          },
+          "hide": "dontHide",
+          "includeAll": false,
+          "label": "Periodo:",
+          "multi": false,
+          "name": "period",
+          "options": [],
+          "query": "Diario : day, Mensual : month, Anual : year",
+          "skipUrlSync": false,
+          "valuesFormat": "csv"
+        }
+      },
+      {
+        "kind": "CustomVariable",
+        "spec": {
+          "allowCustomValue": true,
+          "current": {
+            "text": "Electricidad",
+            "value": "electricity"
+          },
+          "hide": "dontHide",
+          "includeAll": false,
+          "label": "Tipo",
+          "multi": false,
+          "name": "carrier_type",
+          "options": [],
+          "query": "Electricidad : electricity,Agua : water,Gas : liquefiedPetroleumGas,Diesel : boilerDiesel",
+          "skipUrlSync": false,
+          "valuesFormat": "csv"
+        }
+      }
+    ]
   }
 }
