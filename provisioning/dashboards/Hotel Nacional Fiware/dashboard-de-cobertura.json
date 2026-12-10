@@ -2,7 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "903f49d3-a473-4f87-87b8-5ded625220e1"
+    "name": "gemellux-dashboard-cobertura"
   },
   "spec": {
     "annotations": [

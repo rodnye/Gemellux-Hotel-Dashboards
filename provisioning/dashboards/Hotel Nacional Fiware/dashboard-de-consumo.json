@@ -2,7 +2,7 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "edc9f481-ef3d-48de-b908-319fd3c5c069"
+    "name": "gemellux-dashboard-consumo"
   },
   "spec": {
     "annotations": [
