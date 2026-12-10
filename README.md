@@ -74,8 +74,9 @@ services:
       GF_POSTGRES_USER: gemellux
       GF_POSTGRES_PASSWORD: gemellux
     volumes:
-      # Monta la carpeta de provisioning/ local en el contenedor
+      # Monta la carpeta de provisioning/ y grafana.ini local en el contenedor
       - ./provisioning:/etc/grafana/provisioning
+      - ./grafana.ini:/etc/grafana/grafana.ini:ro
 
 volumes:
   postgres_data:
