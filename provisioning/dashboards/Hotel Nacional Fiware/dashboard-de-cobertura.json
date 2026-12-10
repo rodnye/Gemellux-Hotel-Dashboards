@@ -4,22 +4,24 @@
   "metadata": {
     "name": "903f49d3-a473-4f87-87b8-5ded625220e1",
     "namespace": "default",
-    "uid": "a35b01d6-6669-4102-a99a-2e05afb72cf2",
-    "resourceVersion": "1796845298715984",
-    "generation": 3,
-    "creationTimestamp": "2026-12-09T18:49:33Z",
+    "uid": "85013b0a-2db6-4243-bc31-749dc4314ce8",
+    "resourceVersion": "1796848664125009",
+    "generation": 1,
+    "creationTimestamp": "2026-12-09T20:37:44Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "534001081868288"
+      "grafana.app/deprecatedInternalID": "561226015166464"
     },
     "annotations": {
       "grafana.app/createdBy": "access-policy:service",
+      "grafana.app/folder": "bg6scqv2hpblsb",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "Gemellux",
-      "grafana.app/sourceChecksum": "7d514306a3fb6af649622977b362b6d3",
+      "grafana.app/sourceChecksum": "91bc343cf08ad5df96de3a6b4fb668aa",
       "grafana.app/sourcePath": "/etc/grafana/provisioning/dashboards/Hotel Nacional Fiware/dashboard-de-cobertura.json",
-      "grafana.app/sourceTimestamp": "1796845231000",
+      "grafana.app/sourceTimestamp": "1796847404000",
       "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/updatedTimestamp": "2026-12-09T19:41:38Z"
+      "grafana.app/folderTitle": "Hotel Nacional Fiware",
+      "grafana.app/folderUrl": "/dashboards/f/bg6scqv2hpblsb/hotel-nacional-fiware"
     }
   },
   "spec": {
@@ -27,20 +29,17 @@
       {
         "kind": "AnnotationQuery",
         "spec": {
-          "query": {
-            "kind": "DataQuery",
-            "group": "grafana",
-            "version": "v0",
-            "labels": {
-              "grafana.app/export-label": "grafana-1"
-            },
-            "spec": {}
-          },
+          "builtIn": true,
           "enable": true,
           "hide": true,
           "iconColor": "rgba(0, 211, 255, 1)",
           "name": "Annotations & Alerts",
-          "builtIn": true
+          "query": {
+            "group": "grafana",
+            "kind": "DataQuery",
+            "spec": {},
+            "version": "v0"
+          }
         }
       }
     ],
@@ -50,10 +49,6 @@
       "panel-1": {
         "kind": "Panel",
         "spec": {
-          "id": 1,
-          "title": "Cobertura de ${carrier_type:text}",
-          "description": "Este grafico muestra el estado de cobertura de ${carrier_type:text}.\n\n- Verde: Suficiente\n- Rojo: Crítico",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -61,38 +56,128 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
                       "group": "grafana-postgresql-datasource",
-                      "version": "v0",
-                      "labels": {
-                        "grafana.app/export-datasource-name": "grafana-postgresql-datasource",
-                        "grafana.app/export-label": "grafana-postgresql-datasource-1"
-                      },
+                      "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
                         "format": "table",
                         "rawQuery": true,
                         "rawSql": "SELECT\n    coverage,\n    unit,\n    (coverage::numeric * 100.0 / NULLIF($required_coverage::numeric, 0)) AS percent,\n    date_observed\nFROM consumption_data\nWHERE carrier_type = '$carrier_type'\n  AND date_observed BETWEEN to_timestamp($__from / 1000)::date \n                        AND to_timestamp($__to / 1000)::date\nORDER BY date_observed;"
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "S",
-                    "hidden": false
+                    "refId": "S"
                   }
                 }
               ],
-              "transformations": [],
-              "queryOptions": {}
+              "queryOptions": {},
+              "transformations": []
             }
           },
+          "description": "Este grafico muestra el estado de cobertura de ${carrier_type:text}.\n\n- Verde: Suficiente\n- Rojo: Crítico",
+          "id": 1,
+          "links": [],
+          "title": "Cobertura de ${carrier_type:text}",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "gauge",
-            "version": "13.4.0",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "mode": "thresholds"
+                  },
+                  "mappings": [
+                    {
+                      "options": {
+                        "from": 0,
+                        "result": {
+                          "index": 0,
+                          "text": "Estado Crítico"
+                        },
+                        "to": 20
+                      },
+                      "type": "range"
+                    },
+                    {
+                      "options": {
+                        "from": 20,
+                        "result": {
+                          "index": 1,
+                          "text": "Estado Grave"
+                        },
+                        "to": 40
+                      },
+                      "type": "range"
+                    },
+                    {
+                      "options": {
+                        "from": 40,
+                        "result": {
+                          "index": 2,
+                          "text": "Estado Regular"
+                        },
+                        "to": 60
+                      },
+                      "type": "range"
+                    },
+                    {
+                      "options": {
+                        "from": 60,
+                        "result": {
+                          "index": 3,
+                          "text": "Estado Aceptable"
+                        },
+                        "to": 80
+                      },
+                      "type": "range"
+                    },
+                    {
+                      "options": {
+                        "from": 80,
+                        "result": {
+                          "index": 4,
+                          "text": "Estado Suficiente"
+                        },
+                        "to": 100
+                      },
+                      "type": "range"
+                    }
+                  ],
+                  "thresholds": {
+                    "mode": "percentage",
+                    "steps": [
+                      {
+                        "color": "dark-red",
+                        "value": 0
+                      },
+                      {
+                        "color": "dark-orange",
+                        "value": 20
+                      },
+                      {
+                        "color": "yellow",
+                        "value": 40
+                      },
+                      {
+                        "color": "semi-dark-green",
+                        "value": 60
+                      },
+                      {
+                        "color": "dark-green",
+                        "value": 80
+                      }
+                    ]
+                  },
+                  "unit": "percent"
+                },
+                "overrides": []
+              },
               "options": {
                 "barShape": "flat",
-                "barWidthFactor": 0.5,
+                "barWidthFactor": 0.54,
                 "effects": {
                   "barGlow": false,
                   "centerGlow": false,
@@ -113,111 +198,17 @@
                 "showThresholdLabels": false,
                 "showThresholdMarkers": true,
                 "sizing": "auto",
-                "sparkline": false,
+                "sparkline": true,
                 "textMode": "auto"
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "unit": "percent",
-                  "mappings": [
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": 0,
-                        "to": 20,
-                        "result": {
-                          "text": "Estado Crítico",
-                          "index": 0
-                        }
-                      }
-                    },
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": 20,
-                        "to": 40,
-                        "result": {
-                          "text": "Estado Grave",
-                          "index": 1
-                        }
-                      }
-                    },
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": 40,
-                        "to": 60,
-                        "result": {
-                          "text": "Estado Regular",
-                          "index": 2
-                        }
-                      }
-                    },
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": 60,
-                        "to": 80,
-                        "result": {
-                          "text": "Estado Aceptable",
-                          "index": 3
-                        }
-                      }
-                    },
-                    {
-                      "type": "range",
-                      "options": {
-                        "from": 80,
-                        "to": 100,
-                        "result": {
-                          "text": "Estado Suficiente",
-                          "index": 4
-                        }
-                      }
-                    }
-                  ],
-                  "thresholds": {
-                    "mode": "percentage",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "dark-red"
-                      },
-                      {
-                        "value": 20,
-                        "color": "dark-orange"
-                      },
-                      {
-                        "value": 40,
-                        "color": "#EAB839"
-                      },
-                      {
-                        "value": 60,
-                        "color": "green"
-                      },
-                      {
-                        "value": 80,
-                        "color": "#19730E"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "thresholds"
-                  }
-                },
-                "overrides": []
               }
-            }
+            },
+            "version": "13.4.0"
           }
         }
       },
       "panel-13": {
         "kind": "Panel",
         "spec": {
-          "id": 13,
-          "title": "",
-          "description": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -225,31 +216,55 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "datasource",
-                      "version": "v0",
                       "datasource": {
                         "name": "-- Dashboard --"
                       },
+                      "group": "datasource",
+                      "kind": "DataQuery",
                       "spec": {
                         "panelId": 1
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
-              "transformations": [],
-              "queryOptions": {}
+              "queryOptions": {},
+              "transformations": []
             }
           },
+          "description": "",
+          "id": 13,
+          "links": [],
+          "title": "",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "canvas",
-            "version": "13.4.1",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "fixedColor": "transparent",
+                    "mode": "fixed"
+                  },
+                  "fieldMinMax": true,
+                  "min": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "unit": "currency:financial: :suffix"
+                },
+                "overrides": []
+              },
               "options": {
                 "infinitePan": false,
                 "inlineEditing": true,
@@ -437,44 +452,21 @@
                   },
                   "type": "frame"
                 },
-                "showAdvancedTypes": true,
+                "showAdvancedTypes": false,
                 "tooltip": {
                   "disableForOneClick": false,
                   "mode": "single"
                 },
                 "zoomToContent": false
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "transparent"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "transparent"
-                  },
-                  "fieldMinMax": true
-                },
-                "overrides": []
               }
-            }
+            },
+            "version": "13.4.1"
           }
         }
       },
       "panel-15": {
         "kind": "Panel",
         "spec": {
-          "id": 15,
-          "title": "",
-          "description": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -482,26 +474,28 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "datasource",
-                      "version": "v0",
                       "datasource": {
                         "name": "-- Dashboard --"
                       },
+                      "group": "datasource",
+                      "kind": "DataQuery",
                       "spec": {
+                        "adHocFiltersEnabled": false,
                         "panelId": 1
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "Transformation",
                   "group": "calculateField",
+                  "kind": "Transformation",
                   "spec": {
                     "options": {
                       "alias": "consumpted",
@@ -526,233 +520,97 @@
                       }
                     }
                   }
+                },
+                {
+                  "group": "organize",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "excludeByName": {},
+                      "includeByName": {},
+                      "indexByName": {},
+                      "renameByName": {
+                        "coverage": "",
+                        "percent": "Cobertura",
+                        "unit": ""
+                      }
+                    }
+                  }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "",
+          "id": 15,
+          "links": [],
+          "title": "",
           "vizConfig": {
+            "group": "stat",
             "kind": "VizConfig",
-            "group": "canvas",
-            "version": "13.4.1",
             "spec": {
-              "options": {
-                "infinitePan": false,
-                "inlineEditing": false,
-                "panZoom": false,
-                "root": {
-                  "background": {
-                    "color": {
-                      "fixed": "#00000000"
-                    },
-                    "size": "cover"
-                  },
-                  "border": {
-                    "color": {
-                      "fixed": "dark-green"
-                    }
-                  },
-                  "constraint": {
-                    "horizontal": "left",
-                    "vertical": "top"
-                  },
-                  "elements": [
-                    {
-                      "background": {
-                        "color": {
-                          "field": "percent",
-                          "fixed": "#D9D9D9"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "right",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 24,
-                        "text": {
-                          "field": "percent",
-                          "fixed": "",
-                          "mode": "field"
-                        },
-                        "valign": "middle"
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "scale",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 1",
-                      "placement": {
-                        "height": 50,
-                        "left": 60.71428571428571,
-                        "right": 24.047619047619047,
-                        "top": -3
-                      },
-                      "type": "metric-value"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "center",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 20,
-                        "text": {
-                          "fixed": "Cobertura de"
-                        },
-                        "valign": "middle"
-                      },
-                      "connections": [],
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 2",
-                      "placement": {
-                        "height": 50,
-                        "left": 30,
-                        "top": -3,
-                        "width": 140
-                      },
-                      "type": "text"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "align": "left",
-                        "color": {
-                          "fixed": "text"
-                        },
-                        "size": 24,
-                        "text": {
-                          "fixed": " %"
-                        },
-                        "valign": "middle"
-                      },
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 3",
-                      "placement": {
-                        "height": 50,
-                        "left": -130,
-                        "top": -3,
-                        "width": 32
-                      },
-                      "type": "text"
-                    },
-                    {
-                      "background": {
-                        "color": {
-                          "fixed": "transparent"
-                        }
-                      },
-                      "border": {
-                        "color": {
-                          "fixed": "dark-green"
-                        }
-                      },
-                      "config": {
-                        "fill": {
-                          "fixed": "text"
-                        },
-                        "path": {
-                          "fixed": "img/icons/unicons/analytics.svg",
-                          "mode": "fixed"
-                        }
-                      },
-                      "constraint": {
-                        "horizontal": "center",
-                        "vertical": "center"
-                      },
-                      "links": [],
-                      "name": "Element 4",
-                      "placement": {
-                        "height": 49,
-                        "left": 118,
-                        "top": 1.5,
-                        "width": 36
-                      },
-                      "type": "icon"
-                    }
-                  ],
-                  "name": "Element 1764704150401",
-                  "placement": {
-                    "height": 100,
-                    "left": 0,
-                    "rotation": 0,
-                    "top": 0,
-                    "width": 100
-                  },
-                  "type": "frame"
-                },
-                "showAdvancedTypes": true,
-                "tooltip": {
-                  "disableForOneClick": false,
-                  "mode": "single"
-                },
-                "zoomToContent": false
-              },
               "fieldConfig": {
                 "defaults": {
+                  "color": {
+                    "fixedColor": "blue",
+                    "mode": "thresholds"
+                  },
+                  "fieldMinMax": false,
                   "min": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "value": 0,
-                        "color": "semi-dark-purple"
+                        "color": "dark-red",
+                        "value": 0
+                      },
+                      {
+                        "color": "dark-orange",
+                        "value": 20
+                      },
+                      {
+                        "color": "green",
+                        "value": 40
+                      },
+                      {
+                        "color": "semi-dark-green",
+                        "value": 60
+                      },
+                      {
+                        "color": "dark-green",
+                        "value": 80
                       }
                     ]
                   },
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "transparent"
-                  },
-                  "fieldMinMax": true
+                  "unit": "percent"
                 },
                 "overrides": []
+              },
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "center",
+                "orientation": "horizontal",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": ["lastNotNull"],
+                  "fields": "/^Cobertura$/",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "text": {
+                  "valueSize": 60
+                },
+                "textMode": "value_and_name",
+                "wideLayout": true
               }
-            }
+            },
+            "version": "13.4.0"
           }
         }
       },
       "panel-17": {
         "kind": "Panel",
         "spec": {
-          "id": 17,
-          "title": "",
-          "description": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -760,43 +618,66 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "datasource",
-                      "version": "v0",
                       "datasource": {
                         "name": "-- Dashboard --"
                       },
+                      "group": "datasource",
+                      "kind": "DataQuery",
                       "spec": {
                         "panelId": 1
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "Transformation",
                   "group": "formatTime",
+                  "kind": "Transformation",
                   "spec": {
                     "options": {
                       "outputFormat": "DD/MM/YYYY",
-                      "timeField": "recvtimets",
+                      "timeField": "date_observed",
                       "useTimezone": true
                     }
                   }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "",
+          "id": 17,
+          "links": [],
+          "title": "",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "canvas",
-            "version": "13.4.1",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "fixedColor": "transparent",
+                    "mode": "fixed"
+                  },
+                  "fieldMinMax": true,
+                  "min": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
               "options": {
                 "infinitePan": false,
                 "inlineEditing": false,
@@ -837,7 +718,7 @@
                         },
                         "size": 20,
                         "text": {
-                          "field": "recvtimets",
+                          "field": "date_observed",
                           "fixed": "",
                           "mode": "field"
                         },
@@ -949,38 +830,15 @@
                   "mode": "single"
                 },
                 "zoomToContent": false
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "transparent"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "transparent"
-                  },
-                  "fieldMinMax": true
-                },
-                "overrides": []
               }
-            }
+            },
+            "version": "13.4.1"
           }
         }
       },
       "panel-19": {
         "kind": "Panel",
         "spec": {
-          "id": 19,
-          "title": "",
-          "description": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -988,26 +846,27 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "datasource",
-                      "version": "v0",
                       "datasource": {
                         "name": "-- Dashboard --"
                       },
+                      "group": "datasource",
+                      "kind": "DataQuery",
                       "spec": {
                         "panelId": 1
-                      }
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "Transformation",
                   "group": "calculateField",
+                  "kind": "Transformation",
                   "spec": {
                     "options": {
                       "alias": "consumpted",
@@ -1033,15 +892,38 @@
                     }
                   }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "",
+          "id": 19,
+          "links": [],
+          "title": "",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "canvas",
-            "version": "13.4.1",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "fixedColor": "transparent",
+                    "mode": "fixed"
+                  },
+                  "fieldMinMax": true,
+                  "min": 0,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "transparent",
+                        "value": 0
+                      }
+                    ]
+                  },
+                  "unit": "currency:financial: :suffix"
+                },
+                "overrides": []
+              },
               "options": {
                 "infinitePan": false,
                 "inlineEditing": true,
@@ -1097,7 +979,7 @@
                       "name": "Element 1",
                       "placement": {
                         "height": 50,
-                        "left": -39,
+                        "left": -39.5,
                         "rotation": 0,
                         "top": 0,
                         "width": 81
@@ -1235,51 +1117,36 @@
                   "mode": "single"
                 },
                 "zoomToContent": false
-              },
-              "fieldConfig": {
-                "defaults": {
-                  "min": 0,
-                  "thresholds": {
-                    "mode": "absolute",
-                    "steps": [
-                      {
-                        "value": 0,
-                        "color": "transparent"
-                      }
-                    ]
-                  },
-                  "color": {
-                    "mode": "fixed",
-                    "fixedColor": "transparent"
-                  },
-                  "fieldMinMax": true
-                },
-                "overrides": []
               }
-            }
+            },
+            "version": "13.4.1"
           }
         }
       },
       "panel-20": {
         "kind": "Panel",
         "spec": {
-          "id": 20,
-          "title": "",
-          "description": "",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
               "queries": [],
-              "transformations": [],
-              "queryOptions": {}
+              "queryOptions": {},
+              "transformations": []
             }
           },
+          "description": "",
+          "id": 20,
+          "links": [],
+          "title": "",
+          "transparent": true,
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "text",
-            "version": "13.4.0",
+            "kind": "VizConfig",
             "spec": {
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              },
               "options": {
                 "code": {
                   "language": "plaintext",
@@ -1288,14 +1155,10 @@
                 },
                 "content": "<a style=\"font-size:0.7rem; display:flex; justify-content:end; align-items:center\" href=\"https://gemellux.com/\">\n  <img width=\"25\" src=\"https://gemellux.com/wp-content/uploads/2024/05/03-Vertical-sin-Generico-ni-nombre-solo-Logo-2-tintas-agrandado.png\">\n  <p style=\"padding-left:0.3rem\">Desarrollado por Gemellux</p>\n</a>",
                 "mode": "html"
-              },
-              "fieldConfig": {
-                "defaults": {},
-                "overrides": []
               }
-            }
-          },
-          "transparent": true
+            },
+            "version": "13.4.0"
+          }
         }
       }
     },
@@ -1306,79 +1169,79 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 4,
-              "y": 0,
-              "width": 8,
-              "height": 9,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-1"
-              }
+              },
+              "height": 9,
+              "width": 8,
+              "x": 4,
+              "y": 0
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 12,
-              "y": 0,
-              "width": 8,
-              "height": 2,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-17"
-              }
+              },
+              "height": 2,
+              "width": 8,
+              "x": 12,
+              "y": 0
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 12,
-              "y": 2,
-              "width": 8,
-              "height": 5,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-15"
-              }
+              },
+              "height": 5,
+              "width": 8,
+              "x": 12,
+              "y": 2
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 12,
-              "y": 7,
-              "width": 8,
-              "height": 1,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-13"
-              }
+              },
+              "height": 1,
+              "width": 8,
+              "x": 12,
+              "y": 7
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 12,
-              "y": 8,
-              "width": 8,
-              "height": 1,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-19"
-              }
+              },
+              "height": 1,
+              "width": 8,
+              "x": 12,
+              "y": 8
             }
           },
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 9,
-              "y": 9,
-              "width": 15,
-              "height": 2,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-20"
-              }
+              },
+              "height": 2,
+              "width": 15,
+              "x": 9,
+              "y": 9
             }
           }
         ]
@@ -1386,68 +1249,6 @@
     },
     "links": [],
     "liveNow": false,
-    "preload": false,
-    "tags": [],
-    "timeSettings": {
-      "timezone": "America/Havana",
-      "from": "now-6M",
-      "to": "now",
-      "autoRefresh": "",
-      "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
-      "hideTimepicker": false,
-      "fiscalYearStartMonth": 0
-    },
-    "title": "Dashboard de Cobertura",
-    "variables": [
-      {
-        "kind": "CustomVariable",
-        "spec": {
-          "name": "carrier_type",
-          "query": "Diesel : boilerDiesel, Agua : water, Gas : liquefiedPetroleumGas",
-          "current": {
-            "text": "boilerDiesel",
-            "value": "boilerDiesel"
-          },
-          "options": [
-            {
-              "selected": true,
-              "text": "Diesel",
-              "value": "boilerDiesel"
-            },
-            {
-              "selected": false,
-              "text": "Agua",
-              "value": "water"
-            },
-            {
-              "selected": false,
-              "text": "Gas",
-              "value": "liquefiedPetroleumGas"
-            }
-          ],
-          "multi": false,
-          "includeAll": false,
-          "label": "Tipo de Cobertura",
-          "hide": "dontHide",
-          "skipUrlSync": false,
-          "allowCustomValue": true,
-          "valuesFormat": "csv"
-        }
-      },
-      {
-        "kind": "ConstantVariable",
-        "spec": {
-          "name": "required_coverage",
-          "query": "40000",
-          "current": {
-            "text": "${VAR_REQUIRED_COVERAGE}",
-            "value": "${VAR_REQUIRED_COVERAGE}"
-          },
-          "hide": "hideVariable",
-          "skipUrlSync": true
-        }
-      }
-    ],
     "preferences": {
       "layout": {
         "kind": "GridLayout",
@@ -1455,6 +1256,52 @@
           "items": []
         }
       }
-    }
+    },
+    "preload": false,
+    "tags": [],
+    "timeSettings": {
+      "autoRefresh": "",
+      "autoRefreshIntervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
+      "fiscalYearStartMonth": 0,
+      "from": "now-6M",
+      "hideTimepicker": false,
+      "timezone": "America/Havana",
+      "to": "now"
+    },
+    "title": "Dashboard de Cobertura",
+    "variables": [
+      {
+        "kind": "CustomVariable",
+        "spec": {
+          "allowCustomValue": true,
+          "current": {
+            "text": "Agua",
+            "value": "water"
+          },
+          "hide": "dontHide",
+          "includeAll": false,
+          "label": "Tipo de Cobertura",
+          "multi": false,
+          "name": "carrier_type",
+          "options": [],
+          "query": "Diesel : boilerDiesel, Agua : water, Gas : liquefiedPetroleumGas",
+          "skipUrlSync": false,
+          "valuesFormat": "csv"
+        }
+      },
+      {
+        "kind": "ConstantVariable",
+        "spec": {
+          "current": {
+            "text": "40000",
+            "value": "40000"
+          },
+          "hide": "hideVariable",
+          "name": "required_coverage",
+          "query": "40000",
+          "skipUrlSync": true
+        }
+      }
+    ]
   }
 }
