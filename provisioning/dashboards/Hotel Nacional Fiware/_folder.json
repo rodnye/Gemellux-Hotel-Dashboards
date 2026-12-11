@@ -2,7 +2,7 @@
   "kind": "Folder",
   "apiVersion": "folder.grafana.app/v1",
   "metadata": {
-    "name": "cg6xjiaud3u2of"
+    "name": "hotel-nacional-fiware"
   },
   "spec": {
     "title": "Hotel Nacional Fiware"
